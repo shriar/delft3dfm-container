@@ -1,0 +1,6 @@
+# local build directories and exported archives
+.work/
+dist/
+*.log
+__pycache__/
+*.pyc

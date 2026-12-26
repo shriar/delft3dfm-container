@@ -1,0 +1,31 @@
+diff --git i/build.sh w/build.sh
+index 3b1343e1..6ca7326f 100755
+--- i/build.sh
++++ w/build.sh
+@@ -123,9 +123,9 @@ function BuildCMake () {
+     
+     cd "$build_dir"
+     echo
+-    echo "cmake --build . --parallel --target install"
++    echo "cmake --build . --parallel ${DELFT3D_BUILD_JOBS:-4} --target install"
+     echo
+-          cmake --build . --parallel --target install
++          cmake --build . --parallel "${DELFT3D_BUILD_JOBS:-4}" --target install
+     
+     if [ $? -ne 0 ]; then
+         echo "CMake build resulted in an error. Check log files."
+@@ -194,6 +194,14 @@ case $key in
+     config="all"
+     shift
+     ;;
++    fm-suite)
++    config="fm-suite"
++    shift
++    ;;
++    d3d4-suite)
++    config="d3d4-suite"
++    shift
++    ;;
+     dflowfm)
+     config="dflowfm"
+     shift

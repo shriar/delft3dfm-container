@@ -1,0 +1,11 @@
+ARG UPSTREAM_IMAGE=localhost/delft3d:oneapi-2024
+FROM ${UPSTREAM_IMAGE}
+
+LABEL org.opencontainers.image.title="Delft3D FM 2026.02 Linux container" \
+      org.opencontainers.image.description="Community-built Linux container for open-source Delft3D FM 2026.02 (DIMR, D-Flow FM, D-Waves/SWAN, D-WAQ, FBC)" \
+      org.opencontainers.image.source="https://github.com/shriar/delft3dfm-container" \
+      org.opencontainers.image.version="2026.02" \
+      org.opencontainers.image.licenses="AGPL-3.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only"
+
+COPY LICENSE NOTICE.md README.md /delft3d/share/licenses/
+COPY licenses/ /delft3d/share/licenses/
